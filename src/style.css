@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4f8; /* Fundo mais claro */
+}
+.calculator {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+}
+.btn {
+    background-color: #e2e8f0; /* Cinza claro */
+    color: #1a202c; /* Texto escuro */
+    transition: all 0.2s ease;
+}
+.btn:hover {
+    background-color: #cbd5e1; /* Cinza um pouco mais escuro ao passar o mouse */
+}
+.btn-operator {
+    background-color: #4c51bf; /* Azul escuro */
+    color: white;
+}
+.btn-operator:hover {
+    background-color: #434190; /* Azul um pouco mais escuro */
+}
+.btn-special {
+    background-color: #a0aec0; /* Cinza azulado */
+    color: #1a202c;
+}
+.btn-special:hover {
+    background-color: #718096; /* Cinza azulado mais escuro */
+}
+.btn-equals {
+    background-color: #38a169; /* Verde */
+    color: white;
+}
+.btn-equals:hover {
+    background-color: #2f855a; /* Verde mais escuro */
+}

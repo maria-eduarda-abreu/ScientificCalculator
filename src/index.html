@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Científica</title>
+    <!-- Inclui o Tailwind CSS para estilização rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inclui o ficheiro de estilo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="calculator bg-white p-6 rounded-3xl w-full max-w-lg mx-4">
+        <!-- Display de resultado -->
+        <div class="display bg-gray-800 text-white rounded-lg p-4 mb-4 text-right overflow-hidden shadow-inner">
+            <div id="result" class="text-4xl font-light">0</div>
+        </div>
+
+        <!-- Botões da Calculadora -->
+        <div class="grid grid-cols-5 gap-3">
+            <!-- Linha de Funções Científicas -->
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="handleInput('(')">(</button>
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="handleInput(')')">)</button>
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="handleFunction('sin')">sin</button>
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="handleFunction('cos')">cos</button>
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="handleFunction('tan')">tan</button>
+
+            <!-- Linha de Funções Científicas -->
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="handleFunction('sqrt')">√</button>
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="handleFunction('pow')">^</button>
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="handleFunction('log')">log</button>
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="handleFunction('pi')">π</button>
+            <button class="btn btn-operator rounded-lg p-4 text-lg font-bold" onclick="handleInput('/')">÷</button>
+
+            <!-- Linha de Limpar e Números -->
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="clearDisplay()">C</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('7')">7</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('8')">8</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('9')">9</button>
+            <button class="btn btn-operator rounded-lg p-4 text-lg font-bold" onclick="handleInput('*')">×</button>
+
+            <!-- Linha de Números -->
+            <button class="btn btn-special rounded-lg p-4 text-lg font-bold" onclick="handleInput('backspace')">←</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('4')">4</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('5')">5</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('6')">6</button>
+            <button class="btn btn-operator rounded-lg p-4 text-lg font-bold" onclick="handleInput('-')">−</button>
+
+            <!-- Linha de Números -->
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('1')">1</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('2')">2</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('3')">3</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('+')">+</button>
+            <button class="btn btn-equals rounded-lg p-4 text-lg font-bold row-span-2" onclick="calculate()">=</button>
+
+            <!-- Linha de Números e Ponto Decimal -->
+            <button class="btn rounded-lg p-4 text-lg font-bold col-span-2" onclick="handleInput('0')">0</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleInput('.')">.</button>
+            <button class="btn rounded-lg p-4 text-lg font-bold" onclick="handleFunction('exp')">exp</button>
+        </div>
+
+        <!-- Botões e Área de Explicação da Gemini -->
+        <div class="mt-6 flex flex-col items-center">
+            <h2 class="text-xl font-bold mb-2 text-gray-700">Recursos com Gemini</h2>
+            <button id="explain-btn" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors" onclick="handleExplainCalculation()">Explicar Cálculo ✨</button>
+            <div id="explanation-box" class="bg-gray-100 p-4 mt-4 rounded-lg text-gray-800 text-left w-full shadow-inner min-h-[100px] flex items-center justify-center text-sm">
+                <p class="text-gray-500">A sua explicação vai aparecer aqui. Clique num botão para começar!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Inclui o ficheiro de script JS externo -->
+    <script src="script.js"></script>
+</body>
+</html>
